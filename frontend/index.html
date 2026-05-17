@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>TaskFlow Dashboard</title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <script
+    src="https://unpkg.com/lucide@latest">
+  </script>
+
+</head>
+
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="logo-section">
+
+        <div class="logo-icon">
+          ✦
+        </div>
+
+        <h1>
+          TaskFlow
+        </h1>
+
+      </div>
+
+
+      <!-- PROFILE -->
+
+      <div class="profile-card">
+
+        <img
+          src="https://i.pravatar.cc/150?img=32"
+          alt="profile"
+        >
+
+        <div>
+
+          <h3>
+            Rachael
+          </h3>
+
+          <p>
+            Productivity Mode ☀️
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- NAVIGATION -->
+
+      <nav class="nav-links">
+
+        <a href="#" class="active">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </a>
+
+        <a href="#">
+          <i data-lucide="check-square"></i>
+          My Tasks
+        </a>
+
+        <a href="#">
+          <i data-lucide="folder-kanban"></i>
+          Projects
+        </a>
+
+        <a href="#">
+          <i data-lucide="calendar-days"></i>
+          Calendar
+        </a>
+
+        <a href="#">
+          <i data-lucide="bar-chart-3"></i>
+          Analytics
+        </a>
+
+        <a href="#">
+          <i data-lucide="message-square"></i>
+          Messages
+        </a>
+
+        <a href="#">
+          <i data-lucide="settings"></i>
+          Settings
+        </a>
+
+      </nav>
+
+
+      <!-- LOGOUT -->
+
+      <div class="logout-btn">
+
+        <i data-lucide="log-out"></i>
+
+        Logout
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+
+      <header class="topbar">
+
+        <div>
+
+          <h1>
+            HELLO, RACHAEL! 👋
+          </h1>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+          <div class="search-box">
+
+            <i data-lucide="search"></i>
+
+            <input
+              type="text"
+              placeholder="Search tasks, projects..."
+            >
+
+          </div>
+
+
+          <div class="notification">
+
+            <i data-lucide="bell"></i>
+
+            <span>
+              3
+            </span>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- GRID -->
+
+      <section class="dashboard-grid">
+
+
+        <!-- TASKS -->
+
+        <div class="card upcoming-tasks">
+
+          <div class="card-header">
+
+            <h2>
+              Upcoming Tasks
+            </h2>
+
+            <a href="#">
+              View all
+            </a>
+
+          </div>
+
+
+          <div class="task-input-box">
+
+            <input
+              type="text"
+              id="taskInput"
+              placeholder="Add a new task..."
+            >
+
+            <button id="addTaskBtn">
+              Add
+            </button>
+
+          </div>
+
+
+          <!-- TASK LIST -->
+
+          <div
+            class="task-list"
+            id="taskList"
+          >
+
+          </div>
+
+        </div>
+
+
+
+        <!-- QUOTE -->
+
+        <div class="card quote-card">
+
+          <h2>
+            Today's Focus
+          </h2>
+
+          <div class="quote-slider">
+
+            <h3 id="quoteTitle">
+              Stay Productive ✨
+            </h3>
+
+            <p id="quoteText">
+
+              Organize your work with clarity and calm focus.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- PRODUCTIVITY -->
+
+        <div class="card productivity-card">
+
+          <div class="productivity-header">
+
+            <h2>
+              Productivity
+            </h2>
+
+          </div>
+
+
+          <div class="progress-circle">
+
+            <svg>
+
+              <circle
+                cx="90"
+                cy="90"
+                r="70"
+              ></circle>
+
+              <circle
+                cx="90"
+                cy="90"
+                r="70"
+                id="progressRing"
+              ></circle>
+
+            </svg>
+
+            <div class="percentage">
+
+              <h1 id="progressPercent">
+                0%
+              </h1>
+
+              <p>
+                Completed
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="stats-row">
+
+            <div>
+
+              <h3 id="completedTasks">
+                0
+              </h3>
+
+              <p>
+                Completed
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <h3 id="totalTasks">
+                0
+              </h3>
+
+              <p>
+                Total Tasks
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- CALENDAR -->
+
+        <div class="card calendar-card">
+
+          <div class="card-header">
+
+            <h2>
+              My Schedule
+            </h2>
+
+            <p id="todayDate">
+
+            </p>
+
+          </div>
+
+
+          <div class="calendar-grid">
+
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+
+            <span>11</span>
+            <span>12</span>
+            <span>13</span>
+            <span>14</span>
+
+            <span class="active-day">
+              15
+            </span>
+
+            <span>16</span>
+            <span>17</span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- EVENTS -->
+
+        <div class="card events-card">
+
+          <div class="card-header">
+
+            <h2>
+              Upcoming Events
+            </h2>
+
+          </div>
+
+
+          <div class="event">
+
+            <div class="event-time">
+              09:00
+            </div>
+
+            <div>
+
+              <h3>
+                Team Meeting
+              </h3>
+
+              <p>
+                Dashboard planning
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="event">
+
+            <div class="event-time">
+              12:30
+            </div>
+
+            <div>
+
+              <h3>
+                MongoDB Review
+              </h3>
+
+              <p>
+                Backend integration
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="event">
+
+            <div class="event-time">
+              16:00
+            </div>
+
+            <div>
+
+              <h3>
+                UI Improvements
+              </h3>
+
+              <p>
+                Summer dashboard redesign
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
